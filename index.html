@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>500 · DAYS WITH YOU</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;height:100%;background:#05070d;overflow:hidden}</style></head>
+<body><script>
+(async function(){
+  try{
+    var parts = await Promise.all(['p1.txt','p2.txt','p3.txt'].map(function(u){ return fetch(u).then(function(r){ return r.text(); }); }));
+    var bin = atob(parts.join('').replace(/\s/g,''));
+    var u8 = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) u8[i] = bin.charCodeAt(i);
+    var html = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    document.open(); document.write(html); document.close();
+  }catch(e){ document.body.innerHTML = '<p style="color:#ccc;font:14px sans-serif;padding:24px">加载失败：' + e.message + '</p>'; }
+})();
+</script></body></html>
